@@ -1,0 +1,140 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 5768 >>
+stream
+0.145 0.388 0.922 rg 50.00 782.89 495.28 4.00 re f
+BT /F2 9.0 Tf 0.114 0.306 0.847 rg 50.00 762.89 Td (TP DEVOPS - CI/CD & NOTIFICATIONS SLACK) Tj ET
+BT /F2 18.0 Tf 0.059 0.090 0.165 rg 50.00 740.89 Td (Int\351gration de Slack dans un Pipeline Jenkins) Tj ET
+0.973 0.980 0.988 rg 0.886 0.910 0.941 RG 0.80 w 50.00 662.89 495.28 62.00 re B
+BT /F1 9.0 Tf 0.200 0.250 0.330 rg 60.00 708.89 Td (\311tudiant : Chafiq Mouyah) Tj ET
+BT /F1 9.0 Tf 0.200 0.250 0.330 rg 315.00 708.89 Td (Branche Git : SlackPipeLine-ChafiqMouyah) Tj ET
+BT /F1 9.0 Tf 0.200 0.250 0.330 rg 60.00 691.89 Td (D\351p\364t GitHub : https://github.com/chafiq4/tp-devops-cicd) Tj ET
+BT /F1 9.0 Tf 0.200 0.250 0.330 rg 315.00 691.89 Td (Date : 20 D\351cembre 2026) Tj ET
+BT /F1 9.0 Tf 0.200 0.250 0.330 rg 60.00 674.89 Td (Projet Maven : com.emsi:tp-devops-app:1.0-SNAPSHOT) Tj ET
+BT /F1 9.0 Tf 0.200 0.250 0.330 rg 315.00 674.89 Td (Stack : Java 17, Maven, JUnit, Docker, Jenkins, SonarQube, Slack) Tj ET
+0.145 0.388 0.922 rg 50.00 636.89 3.50 14.00 re f
+BT /F2 12.5 Tf 0.118 0.251 0.686 rg 60.00 638.89 Td (1. Objectif du TP) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 50.00 620.89 Td (L'objectif de ce travail pratique est d'int\351grer des notifications automatiques vers Slack au sein du) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 50.00 606.89 Td (pipeline CI/CD Jenkins. Cette int\351gration permet d'informer l'\351quipe en temps r\351el du d\351marrage, du) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 50.00 592.89 Td (succ\350s ou de l'\351chec du build Maven, des tests unitaires JUnit et de l'analyse qualit\351 SonarQube.) Tj ET
+0.145 0.388 0.922 rg 50.00 566.89 3.50 14.00 re f
+BT /F2 12.5 Tf 0.118 0.251 0.686 rg 60.00 568.89 Td (2. Architecture du Pipeline CI/CD) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 50.00 550.89 Td (Le pipeline s'ex\351cute dans un agent Docker maven:3.9.6-eclipse-temurin-17 connect\351 au r\351seau Docker tp-) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 50.00 536.89 Td (devops-cicd_cicd-net :) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 58.00 518.89 Td (\225 \311tape 1 - Clone : Envoi d'une notification de d\351marrage sur Slack \(couleur #439FE0\) puis) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 68.00 504.89 Td (r\351cup\351ration du code source \(checkout scm\).) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 58.00 488.89 Td (\225 \311tape 2 - Build & Test : Compilation du projet Java 17 et ex\351cution des tests unitaires JUnit via) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 68.00 474.89 Td (la commande mvn clean package.) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 58.00 458.89 Td (\225 \311tape 3 - Analyse Qualit\351 SonarQube : Analyse statique du code via withSonarQubeEnv\('SonarQube'\)) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 68.00 444.89 Td (et mvn sonar:sonar.) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 58.00 428.89 Td (\225 Bloc post \(success / failure / unstable\) : Envoi automatique du statut final sur Slack via) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 68.00 414.89 Td (slackSend avec lien direct vers le build Jenkins.) Tj ET
+0.145 0.388 0.922 rg 50.00 390.89 3.50 14.00 re f
+BT /F2 12.5 Tf 0.118 0.251 0.686 rg 60.00 392.89 Td (3. Configuration de Slack dans Jenkins) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 58.00 374.89 Td (\225 1. Application Slack : Cr\351ation d'une App sur api.slack.com/apps avec le scope OAuth chat:write et) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 68.00 360.89 Td (r\351cup\351ration du Bot User OAuth Token.) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 58.00 344.89 Td (\225 2. Canal Slack : Invitation du bot dans le canal cible via la commande /invite @Jenkins.) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 58.00 328.89 Td (\225 3. Plugin Jenkins : Installation du plugin Slack Notification depuis Manage Jenkins > Plugins.) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 58.00 312.89 Td (\225 4. Credentials : Ajout du token Slack en tant que Secret text dans Manage Jenkins > Credentials.) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 58.00 296.89 Td (\225 5. Param\351trage global : Configuration du Workspace, du Credential et du canal par d\351faut dans) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 68.00 282.89 Td (Manage Jenkins > System > Slack.) Tj ET
+0.145 0.388 0.922 rg 50.00 258.89 3.50 14.00 re f
+BT /F2 12.5 Tf 0.118 0.251 0.686 rg 60.00 260.89 Td (4. Script Jenkinsfile \(branche SlackPipeLine-ChafiqMouyah\)) Tj ET
+0.059 0.090 0.165 rg 50.00 50.39 495.28 192.50 re f
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 224.89 Td (pipeline {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 213.39 Td (    agent {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 201.89 Td (        docker {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 190.39 Td (            image 'maven:3.9.6-eclipse-temurin-17') Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 178.89 Td (            args '-v /root/.m2:/root/.m2 --network tp-devops-cicd_cicd-net') Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 167.39 Td (        }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 155.89 Td (    }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 144.39 Td (    stages {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 132.89 Td (        stage\('1. Clone'\) {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 121.39 Td (            steps {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 109.89 Td (                slackSend\() Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 98.39 Td (                    color: '#439FE0',) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 86.89 Td (                    message: "Demarrage du pipeline *${env.JOB_NAME}* \(#${env.BUILD_NUMBER}\)") Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 75.39 Td (                \)) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 63.89 Td (                checkout scm) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 8 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 3513 >>
+stream
+0.059 0.090 0.165 rg 50.00 479.39 495.28 307.50 re f
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 768.89 Td (            }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 757.39 Td (        }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 745.89 Td (        stage\('2. Build & Test'\) {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 734.39 Td (            steps { sh 'mvn clean package' }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 722.89 Td (        }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 711.39 Td (        stage\('3. Analyse Qualite SonarQube'\) {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 699.89 Td (            steps {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 688.39 Td (                withSonarQubeEnv\('SonarQube'\) {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 676.89 Td (                    sh 'mvn sonar:sonar -Dsonar.projectKey=mon-projet-devops') Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 665.39 Td (                }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 653.89 Td (            }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 642.39 Td (        }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 630.89 Td (    }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 619.39 Td (    post {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 607.89 Td (        success {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 596.39 Td (            slackSend\(color: 'good', message: "SUCCES : ${env.JOB_NAME} #${env.BUILD_NUMBER}"\)) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 584.89 Td (        }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 573.39 Td (        failure {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 561.89 Td (            slackSend\(color: 'danger', message: "ECHEC : ${env.JOB_NAME} #${env.BUILD_NUMBER}"\)) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 550.39 Td (        }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 538.89 Td (        unstable {) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 527.39 Td (            slackSend\(color: 'warning', message: "INSTABLE : ${env.JOB_NAME} #${env.BUILD_NUMBER}"\)) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 515.89 Td (        }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 504.39 Td (    }) Tj ET
+BT /F3 8.0 Tf 0.886 0.910 0.941 rg 60.00 492.89 Td (}) Tj ET
+0.145 0.388 0.922 rg 50.00 461.39 3.50 14.00 re f
+BT /F2 12.5 Tf 0.118 0.251 0.686 rg 60.00 463.39 Td (5. V\351rification et Captures d'ex\351cution) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 50.00 445.39 Td (La compilation de la classe principale com.emsi.App avec ciblage Java 17 \(javac --release 17\) a \351t\351) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 50.00 431.39 Td (v\351rifi\351e sans erreur et l'ex\351cution produit bien la sortie attendue \(Application DevOps EMSI !\). Les) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 50.00 417.39 Td (captures d'\351cran d'ex\351cution du pipeline Jenkins et des notifications Slack sont int\351gr\351es au format) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 50.00 403.39 Td (Markdown dans le fichier README.md \(dossier screenshots/\).) Tj ET
+0.145 0.388 0.922 rg 50.00 377.39 3.50 14.00 re f
+BT /F2 12.5 Tf 0.118 0.251 0.686 rg 60.00 379.39 Td (6. Conclusion) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 50.00 361.39 Td (L'int\351gration du plugin Slack Notification dans le Jenkinsfile assure un suivi imm\351diat de l'\351tat de la) Tj ET
+BT /F1 10.0 Tf 0.120 0.160 0.230 rg 50.00 347.39 Td (cha\356ne CI/CD \340 chaque push sur la branche SlackPipeLine-ChafiqMouyah.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 8 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 /MediaBox [0 0 595.28 841.89] >>
+endobj
+9 0 obj
+<< /Type /Catalog /Pages 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000006129 00000 n 
+0000006251 00000 n 
+0000009816 00000 n 
+0000009938 00000 n 
+0000010031 00000 n 
+trailer
+<< /Size 10 /Root 9 0 R >>
+startxref
+10080
+%%EOF
