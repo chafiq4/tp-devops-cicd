@@ -6,6 +6,9 @@ public class App {
     }
 
     public static void main(String[] args) {
-        System.out.println("Application DevOps EMSI !");
+        VulnerableService service = new VulnerableService();
+        String html = service.renderWelcomePage("EMSI");
+        String token = service.generateSessionToken();
+        System.out.println("Application DevOps EMSI ! " + html + " | " + token);
     }
 }

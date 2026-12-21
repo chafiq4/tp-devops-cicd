@@ -19,16 +19,25 @@ pipeline {
             }
         }
 
-        stage('3. Analyse Qualité SonarQube') {
+        stage('3. Analyse SAST SonarQube') {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     sh '''
                         mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                           -Dsonar.projectKey=mon-projet-devops \
-                          -Dsonar.projectName="Mon Projet DevOps"
+                          -Dsonar.projectName="TP DevOps SAST - Chafiq Mouyah"
                     '''
                 }
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline terminé avec succès ! Consultez le rapport SonarQube : http://localhost:9000/dashboard?id=mon-projet-devops'
+        }
+        failure {
+            echo 'Échec du pipeline CI/CD.'
         }
     }
 }
